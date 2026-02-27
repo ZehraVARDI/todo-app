@@ -1,0 +1,274 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+/* Theme variables */
+:root {
+  --bg: linear-gradient(180deg, #f7fbff 0%, #f4f6f9 100%);
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --text: #0f1724;
+  --accent: #0b79d0;
+  --accent-600: #0669b3;
+  --danger: #ff4d4f;
+  --radius: 12px;
+  --card-w: 420px;
+  --glass-shadow: 0 8px 30px rgba(15, 23, 36, 0.06);
+  --transition: 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 24px;
+}
+
+.container {
+  background: var(--surface);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  width: min(calc(var(--card-w)), 96vw);
+  max-width: 720px;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 22px;
+  letter-spacing: -0.2px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+#todo-form,
+.input-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+#todo-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid rgba(15, 23, 36, 0.06);
+  border-radius: 10px;
+  background: rgba(245, 249, 255, 0.9);
+  outline: none;
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+  box-shadow: inset 0 -1px 0 rgba(15, 23, 36, 0.02);
+}
+
+#todo-input:focus {
+  box-shadow: 0 6px 18px rgba(11, 121, 208, 0.08);
+  transform: translateY(-1px);
+}
+
+#add-btn {
+  padding: 10px 14px;
+  border: none;
+  /* force a solid blue background and disable gradients to avoid overrides */
+  background: var(--accent) !important;
+  background-image: none !important;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(11, 121, 208, 0.14);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+#add-btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+#add-btn:hover {
+  box-shadow: 0 10px 26px rgba(11, 121, 208, 0.16);
+}
+/* Todo list */
+.todo-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 252, 255, 0.9),
+    rgba(245, 249, 255, 0.85)
+  );
+  border: 1px solid rgba(15, 23, 36, 0.04);
+  box-shadow: 0 6px 18px rgba(15, 23, 36, 0.03);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    opacity var(--transition);
+}
+
+.todo-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(15, 23, 36, 0.05);
+}
+
+.todo-item .text {
+  word-break: break-word;
+  font-size: 15px;
+  color: var(--text);
+}
+.todo-item .text.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: var(--muted);
+}
+
+.delete-btn {
+  background: var(--danger);
+  border: none;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(255, 77, 79, 0.12);
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.delete-btn:hover {
+  opacity: 0.98;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(255, 77, 79, 0.14);
+}
+
+/* Checkbox + label layout */
+/* Checkbox + label layout */
+.todo-item > label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+.toggle-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  border-radius: 4px;
+}
+
+/* Enter / remove animations */
+.item-enter {
+  animation: slideIn 0.34s var(--transition) both;
+}
+.item-remove {
+  animation: slideOut 0.24s var(--transition) both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(12px) scale(0.99);
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Accessibility helpers */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Responsive tweaks */
+@media (max-width: 420px) {
+  h1 {
+    font-size: 18px;
+  }
+  .container {
+    padding: 18px;
+  }
+  #todo-input {
+    padding: 10px;
+  }
+}
+
+/* Ensure all buttons use the app blue by default */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  background: linear-gradient(180deg, var(--accent), var(--accent-600));
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 16px rgba(11, 121, 208, 0.14);
+  border-radius: 10px;
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  box-shadow: 0 10px 26px rgba(11, 121, 208, 0.16);
+}
